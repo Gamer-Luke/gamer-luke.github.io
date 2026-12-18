@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only lets the page load its own files. No scripts, nothing from other sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Woodham</title>
+  <meta name="description" content="Simple tools for designing things to 3D print.">
+  <meta property="og:title" content="Woodham">
+  <meta property="og:description" content="Simple tools for designing things to 3D print.">
+  <meta property="og:image" content="https://woodham.nz/images/share.jpg">
+  <meta property="og:url" content="https://woodham.nz/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <img class="painting"
+       src="images/painting-2800.webp"
+       srcset="images/painting-1600.webp 1600w, images/painting-2800.webp 2800w"
+       sizes="(max-width: 700px) 950px, 100vw"
+       width="2800" height="707"
+       alt="Painting of a white villa with a blue roof, beside a garden with foxgloves, a climbing rose arch and an old car">
+
+  <main>
+    <header>
+      <h1>Woodham</h1>
+      <p>Simple tools for designing things to 3D print.</p>
+    </header>
+
+    <!--
+      ADDING A TILE
+      1. Put a picture in the images folder (4:3 shape, 1200 x 900 is ideal).
+      2. Copy one whole block below, from <a class="tile" to </a>, and paste it after the last one.
+      3. Change the link, the picture name, the title and the description.
+      The page lines the tiles up by itself.
+    -->
+    <nav class="tiles" aria-label="Tools">
+
+      <a class="tile" href="https://drawerbins.woodham.nz">
+        <img src="images/drawer-bins.webp" width="1200" height="900" alt="">
+        <h2>Drawer bin maker</h2>
+        <p>Plan a set of bins to fit your drawer, then download them all in one file.</p>
+      </a>
+
+      <a class="tile" href="https://stencilmaker.woodham.nz">
+        <img src="images/stencil.webp" width="1200" height="900" alt="">
+        <h2>Stencil maker</h2>
+        <p>Turn text or your own artwork into a spray paint stencil, without gaps in the paint.</p>
+      </a>
+
+      <a class="tile" href="https://pipeadaptermaker.woodham.nz">
+        <img src="images/pipe-adapter.webp" width="1200" height="900" alt="">
+        <h2>Pipe adapter maker</h2>
+        <p>Join two pipes or hoses of different sizes, like a shop vacuum and a sander.</p>
+      </a>
+
+    </nav>
+  </main>
+
+</body>
+</html>

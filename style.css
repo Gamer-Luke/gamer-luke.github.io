@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Besley";
+  src: url("fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --page: #ffffff;
+  --ink: #1d2b33;
+  --soft: #53626b;
+  --roof: #2f6c8a;   /* the blue of the roof in the painting */
+  --side: max(5vw, 20px);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Hanken Grotesk", system-ui, sans-serif;
+}
+
+/* The painting always reaches both edges. On very wide screens the bare board
+   at the top is trimmed first; on phones it closes in on the house. */
+.painting {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 25.2vw, 480px);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+main {
+  max-width: calc(1240px + 2 * var(--side));
+  margin: 0 auto;
+  padding: clamp(28px, 3.4vw, 48px) var(--side) clamp(48px, 7vw, 96px);
+}
+
+header { margin-bottom: clamp(24px, 2.6vw, 36px); }
+
+h1 {
+  margin: 0;
+  font: 600 clamp(2.25rem, 3.6vw, 3.25rem)/1.05 "Besley", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+header p { margin: 0.625rem 0 0; color: var(--soft); font-size: 1.1875rem; line-height: 1.4; text-wrap: balance; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(32px, 3.4vw, 48px) clamp(20px, 2.4vw, 32px);
+}
+
+.tile { color: inherit; text-decoration: none; }
+.tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.tile h2 {
+  margin: 1rem 0 0.25rem;
+  font: 600 1.375rem/1.25 "Besley", Georgia, serif;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.22em;
+}
+.tile p { margin: 0; max-width: 38ch; color: var(--soft); }
+
+.tile:hover h2, .tile:focus-visible h2 { color: var(--roof); text-decoration-color: currentColor; }
+.tile:focus-visible { outline: 3px solid var(--roof); outline-offset: 8px; border-radius: 3px; }
+
+@media (max-width: 700px) {
+  .painting { object-position: 7% 100%; }
+}
